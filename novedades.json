@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "2026-12-comunidad",
+      "tipo": "comunidad",
+      "titulo": "Sumate a la comunidad de Cabina",
+      "texto": "Paneles listos para tu deporte, plantillas de informe e invitaciones a charlas, en tu mail.",
+      "boton": { "texto": "Sumarme", "accion": "sumate" },
+      "desde": "2026-12-08"
+    },
+    {
+      "id": "2026-12-instagram",
+      "tipo": "aviso",
+      "titulo": "Cabina está en Instagram",
+      "texto": "Jugadas analizadas, trucos de 60 segundos y las novedades de cada versión.",
+      "boton": { "texto": "Ver @cabina.videoanalisis", "url": "https://www.instagram.com/cabina.videoanalisis/" },
+      "desde": "2026-12-09"
+    }
+  ]
+}
