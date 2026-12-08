@@ -422,6 +422,30 @@
     })
     .catch(function(){ /* quedan los links a GitHub */ });
 })();
+
+/* Estadísticas (GoatCounter, sin cookies): cuenta visitas y clics en los
+   botones de descarga. Para que no cuente tus propias visitas, abrí una vez
+   https://tomilombardook.github.io/cabina-web/#toggle-goatcounter en cada
+   navegador que uses. */
+(function(){
+  var SITIO = 'cabina';  /* el nombre de la cuenta: https://SITIO.goatcounter.com */
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = '//gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + SITIO + '.goatcounter.com/count');
+  document.body.appendChild(s);
+
+  var ARCHIVOS = [[/Mac\.dmg$/i, 'mac'], [/Windows7-Setup\.exe$/i, 'windows-7'], [/Windows-Setup\.exe$/i, 'windows']];
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-descarga]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var sis = null;
+    ARCHIVOS.some(function(p){ if (p[0].test(a.href)) { sis = p[1]; return true; } });
+    if (!sis) sis = /releases/.test(a.href) ? 'github' : null;  /* no cargó la API: va a la página de GitHub */
+    if (!sis) return;  /* el botón solo lleva a la sección de descarga */
+    window.goatcounter.count({path: 'descarga-' + sis, title: 'Descarga ' + sis, event: true});
+  });
+})();
 </script>
 </body>
 </html>
