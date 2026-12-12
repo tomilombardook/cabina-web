@@ -125,7 +125,7 @@
   .descarga{text-align:center;background:radial-gradient(ellipse 60% 60% at 50% 100%,rgba(84,183,227,.13),transparent 70%)}
   .descarga h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:16px}
   .descarga .titulo-sec p{margin-bottom:34px}
-  .sistemas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:48px auto 0;text-align:left}
+  .sistemas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:48px auto 0;text-align:left}
   .sistema{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:var(--radio);padding:22px;transition:border-color .15s,background .15s}
   .sistema:hover{border-color:var(--celeste);background:rgba(84,183,227,.05)}
   .sistema.tuyo{border-color:rgba(84,183,227,.6)}
@@ -134,7 +134,8 @@
   .sistema .bajar{margin-top:14px;font:600 14px/1 Poppins,sans-serif;color:var(--celeste)}
   .tag{display:inline-block;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--noche);background:var(--amarillo);padding:4px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
   .tag.gris{background:var(--noche-3);color:var(--gris)}
-  @media(max-width:760px){.sistemas{grid-template-columns:1fr}}
+  @media(max-width:980px){.sistemas{grid-template-columns:repeat(2,1fr);max-width:640px}}
+  @media(max-width:560px){.sistemas{grid-template-columns:1fr}}
 
   /* Novedades (newsletter) */
   .novedades{max-width:900px;margin:40px auto 0;text-align:left;border:1px solid var(--linea);border-radius:var(--radio);padding:28px;background:var(--noche-2);transition:border-color .3s}
@@ -352,7 +353,10 @@
     <p class="nota" data-nota-descarga>Elegí tu sistema abajo si descargás para otra computadora.</p>
     <div class="sistemas">
       <a class="sistema" data-descarga="mac" href="https://github.com/tomilombardook/cabina-descargas/releases/latest">
-        <h3>macOS</h3><p>macOS 12 o más nuevo.</p><span class="bajar">Descargar .dmg →</span>
+        <h3>Mac con chip Apple</h3><p>M1, M2, M3 o más nuevo. macOS 12 o más nuevo.</p><span class="bajar">Descargar .dmg →</span>
+      </a>
+      <a class="sistema" data-descarga="mac-intel" href="https://github.com/tomilombardook/cabina-descargas/releases/latest">
+        <h3>Mac con Intel <span class="tag">Nuevo</span></h3><p>Procesador Intel. macOS 12 Monterey o más nuevo.</p><span class="bajar">Descargar .dmg →</span>
       </a>
       <a class="sistema" data-descarga="win" href="https://github.com/tomilombardook/cabina-descargas/releases/latest">
         <h3>Windows</h3><p>Windows 10 y 11.</p><span class="bajar">Descargar instalador →</span>
@@ -410,6 +414,7 @@
         </ol>
         <p>Pasa una sola vez; después se abre normalmente.</p>
       </details>
+      <details><summary>¿Cómo sé si mi Mac tiene chip Apple o Intel?</summary><p>Tocá el menú de la manzana → «Acerca de esta Mac». Si dice <b>Chip</b> Apple M1 (o M2, M3…), bajá la versión para chip Apple. Si dice <b>Procesador</b> Intel, bajá la versión para Mac con Intel.</p></details>
       <details><summary>¿Qué necesito para analizar en vivo?</summary><p>Una capturadora o una cámara conectada a la computadora. Cabina graba, muestra el directo y te deja etiquetar mientras se juega. Para instalarla hacen falta unos 3 GB libres, más el espacio de los videos.</p></details>
       <details><summary>¿Sirve si mi club usa Nacsport o LongoMatch?</summary><p>Sí. Cabina importa partidos de Nacsport (.nacmac o XML) y de LongoMatch (.lgm), y exporta en XML de Sportscode, que importan Nacsport y otros programas.</p></details>
       <details><summary>¿Tiene app para celular o se comparte por link?</summary><p>Todavía no. Hoy Cabina es para Mac y Windows y exporta en MP4, PDF, Excel, CSV y XML.</p></details>
@@ -442,7 +447,17 @@
   var ua = navigator.userAgent;
   var movil = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var sistema = movil ? null : /Windows NT 6\.1/.test(ua) ? 'win7' : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : null;
-  var nombres = {mac:'para Mac', win:'para Windows', win7:'para Windows 7'};
+  /* Todas las Mac dicen «Intel» en el navegador: el chip se adivina por la placa de video
+     (Chrome y Firefox la muestran; Safari dice «Apple GPU» y queda la de chip Apple). */
+  if (sistema === 'mac') {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl');
+      var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+      var placa = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(placa) && !/Apple M\d/i.test(placa)) sistema = 'mac-intel';
+    } catch (e) {}
+  }
+  var nombres = {mac:'para Mac', 'mac-intel':'para Mac con Intel', win:'para Windows', win7:'para Windows 7'};
 
   if (movil) {
     var n = document.querySelector('[data-nota]');
@@ -453,6 +468,9 @@
     if (tarjeta) tarjeta.classList.add('tuyo');
     var et = document.querySelector('.descarga [data-etiqueta]');
     if (et) et.append(' ' + nombres[sistema]);
+    var nd = document.querySelector('[data-nota-descarga]');
+    if (nd && sistema === 'mac') nd.textContent = 'Es la versión para chip Apple (M1, M2…). Si tu Mac tiene procesador Intel, elegí «Mac con Intel» abajo.';
+    if (nd && sistema === 'mac-intel') nd.textContent = 'Es la versión para procesador Intel. Si tu Mac tiene chip Apple (M1, M2…), elegí esa abajo.';
   }
 
   fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
@@ -460,7 +478,7 @@
     .then(function(rel){
       var version = String(rel.tag_name || '').replace(/^v/, '');
       var buscar = function(re){ var a = (rel.assets || []).filter(function(x){ return re.test(x.name); })[0]; return a && a.browser_download_url; };
-      var urls = { mac: buscar(/Mac\.dmg$/i), win: buscar(/-Windows-Setup\.exe$/i), win7: buscar(/Windows7-Setup\.exe$/i) };
+      var urls = { mac: buscar(/Mac\.dmg$/i), 'mac-intel': buscar(/Mac-Intel\.dmg$/i), win: buscar(/-Windows-Setup\.exe$/i), win7: buscar(/Windows7-Setup\.exe$/i) };
       if (version) document.querySelectorAll('[data-version]').forEach(function(e){ e.textContent = version; });
       document.querySelectorAll('[data-descarga]').forEach(function(a){
         var tipo = a.dataset.descarga;
@@ -487,7 +505,7 @@
   s.setAttribute('data-goatcounter', 'https://' + SITIO + '.goatcounter.com/count');
   document.body.appendChild(s);
 
-  var ARCHIVOS = [[/Mac\.dmg$/i, 'mac'], [/Windows7-Setup\.exe$/i, 'windows-7'], [/Windows-Setup\.exe$/i, 'windows']];
+  var ARCHIVOS = [[/Mac-Intel\.dmg$/i, 'mac-intel'], [/Mac\.dmg$/i, 'mac'], [/Windows7-Setup\.exe$/i, 'windows-7'], [/Windows-Setup\.exe$/i, 'windows']];
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-descarga]');
     if (!a || !window.goatcounter || !window.goatcounter.count) return;
