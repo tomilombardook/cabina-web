@@ -114,6 +114,34 @@
   @media(max-width:900px){.grilla{grid-template-columns:1fr 1fr}}
   @media(max-width:600px){.grilla{grid-template-columns:1fr}}
 
+  /* Próximamente */
+  .prox{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+  .prox-card{background:var(--noche-2);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
+  .prox-card .foto{aspect-ratio:16/9;background:#0E1114;border-bottom:1px solid var(--linea);overflow:hidden;display:grid;place-items:center}
+  .prox-card .foto img{width:100%;height:100%;object-fit:cover}
+  .prox-card .foto.panel{padding:22px}
+  .prox-card .foto.panel img{object-fit:contain;object-position:center top;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .prox-card .txt{padding:24px 26px 26px}
+  .prox-card h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .prox-card p{color:var(--gris);font-size:15px}
+  .pronto{display:inline-block;font:600 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);border:1px solid rgba(84,183,227,.5);padding:3px 6px;border-radius:4px}
+  @media(max-width:800px){.prox{grid-template-columns:1fr}}
+
+  /* Cabina Scout: su propia identidad, verde noche y verde menta */
+  .scout{--menta:#3DDC97;margin-top:28px;display:grid;grid-template-columns:1fr 1.35fr;gap:44px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,rgba(61,220,151,.16),transparent 55%),#0D1411;border:1px solid #2E4037;border-radius:calc(var(--radio) + 4px);padding:44px}
+  .scout .logo-scout{display:flex;align-items:center;gap:12px;font:700 30px/1 Poppins,sans-serif;color:#E8F0EC;margin-bottom:10px}
+  .scout .logo-scout b{color:var(--menta);font-weight:700}
+  .scout .eyebrow{color:var(--menta)}
+  .scout .bajada-scout{color:#E8F0EC;font-size:18px;margin-bottom:20px}
+  .scout ul{list-style:none;display:grid;gap:11px;color:#85978E;font-size:15.5px;margin-bottom:24px}
+  .scout li{padding-left:24px;position:relative}
+  .scout li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--menta)}
+  .scout .estado-scout{font-size:14px;color:#85978E;border-top:1px solid #213029;padding-top:16px}
+  .scout .estado-scout a{color:var(--menta);font-weight:600}
+  .scout .captura-scout{border-radius:12px;overflow:hidden;border:1px solid #2E4037;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .scout .captura-scout img{width:100%;height:auto}
+  @media(max-width:900px){.scout{grid-template-columns:1fr;padding:28px;gap:28px}}
+
   /* Datos */
   .datos{background:var(--noche-2)}
   .datos .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
@@ -209,6 +237,7 @@
       <li><a href="#en-vivo">En vivo</a></li>
       <li><a href="#dibujo">Dibujo y seguimiento</a></li>
       <li><a href="#analisis">Análisis</a></li>
+      <li><a href="#proximamente">Próximamente</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
     <a class="btn btn-pri" href="#descargar">Descargar</a>
@@ -342,6 +371,50 @@
   </div>
 </section>
 
+<section id="proximamente">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <p class="eyebrow">Próximamente</p>
+      <h2>Lo que se viene en Cabina.</h2>
+      <p>Ya está en prueba y llega con la próxima actualización. Si tenés Cabina instalada, te avisa sola.</p>
+    </div>
+    <div class="prox">
+      <article class="prox-card">
+        <div class="foto"><img src="img/prox-texto-piso.jpg" alt="Texto «Cerrar por dentro» pintado sobre el césped, en perspectiva, con una flecha hacia el pase" width="1600" height="900" loading="lazy"></div>
+        <div class="txt"><h3>Texto pegado al piso <span class="pronto">Pronto</span></h3><p>Escribís sobre el césped y el texto sigue la perspectiva de la cancha, por debajo de los jugadores, como en la tele.</p></div>
+      </article>
+      <article class="prox-card">
+        <div class="foto"><img src="img/prox-zonas.jpg" alt="Zona rayada en amarillo que sigue la perspectiva de la cancha entre las líneas del rival" width="1600" height="900" loading="lazy"></div>
+        <div class="txt"><h3>Zonas con perspectiva <span class="pronto">Pronto</span></h3><p>Zonas y círculos que se deforman para seguir las líneas de la cancha, con relleno liso o rayado y borde difuminado, también en los videos exportados.</p></div>
+      </article>
+      <article class="prox-card">
+        <div class="foto panel"><img src="img/prox-celular.jpg" alt="Ventana de Cabina con el código QR para ver la playlist «Entretiempo» en el celular" width="1280" height="712" loading="lazy"></div>
+        <div class="txt"><h3>Clips en el celular <span class="pronto">Pronto</span></h3><p>Escaneás un código QR y el cuerpo técnico ve los clips de una playlist en el celular, por la red WiFi del vestuario. Sin subir nada a internet y con una clave que se apaga sola.</p></div>
+      </article>
+      <article class="prox-card">
+        <div class="foto panel"><img src="img/prox-galeria.jpg" alt="Galería de paneles con el kit de pretemporada de fútbol, futsal, hockey, rugby y básquet" width="1400" height="1149" loading="lazy"></div>
+        <div class="txt"><h3>Galería de paneles <span class="pronto">Pronto</span></h3><p>Un kit de pretemporada listo para usar en fútbol, futsal, hockey, rugby y básquet, paneles compartidos por otros analistas y la opción de sumar uno desde un link.</p></div>
+      </article>
+    </div>
+
+    <aside class="scout" aria-label="Cabina Scout">
+      <div>
+        <p class="eyebrow">Nueva app</p>
+        <p class="logo-scout"><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#223029"/><path d="M5 8.5h16l-2.2 8.5H7.2z" fill="none" stroke="#E8F0EC" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 20.5h17" fill="none" stroke="#E8F0EC" stroke-width="1.8" stroke-linecap="round"/><circle cx="12.3" cy="12.2" r="2" fill="none" stroke="#3DDC97" stroke-width="1.5"/><path d="M14 13.9l1.3 1.3" fill="none" stroke="#3DDC97" stroke-width="1.8" stroke-linecap="round"/></svg><span>cabina <b>scout</b></span></p>
+        <p class="bajada-scout">Para observar jugadores y armar su informe individual.</p>
+        <ul>
+          <li>Partidos de YouTube o de tu compu, en el mismo reproductor.</li>
+          <li>Paneles por puesto: la botonera cambia sola según el jugador que seguís.</li>
+          <li>Cada acción con resultado, valoración y comentario.</li>
+          <li>Ficha del jugador con todos sus partidos y clips, e informe en PDF con foto.</li>
+        </ul>
+        <p class="estado-scout">En prueba cerrada con scouts. <a href="#novedades">Anotate en las novedades</a> para enterarte cuando salga.</p>
+      </div>
+      <div class="captura-scout"><img src="img/scout-partido.jpg" alt="Cabina Scout siguiendo a un volante central: video, botonera por puesto, lista de acciones y valoración" width="1600" height="1000" loading="lazy"></div>
+    </aside>
+  </div>
+</section>
+
 <section class="descarga" id="descargar">
   <div class="wrap">
     <div class="titulo-sec centrado">
@@ -417,7 +490,7 @@
       <details><summary>¿Cómo sé si mi Mac tiene chip Apple o Intel?</summary><p>Tocá el menú de la manzana → «Acerca de esta Mac». Si dice <b>Chip</b> Apple M1 (o M2, M3…), bajá la versión para chip Apple. Si dice <b>Procesador</b> Intel, bajá la versión para Mac con Intel.</p></details>
       <details><summary>¿Qué necesito para analizar en vivo?</summary><p>Una capturadora o una cámara conectada a la computadora. Cabina graba, muestra el directo y te deja etiquetar mientras se juega. Para instalarla hacen falta unos 3 GB libres, más el espacio de los videos.</p></details>
       <details><summary>¿Sirve si mi club usa Nacsport o LongoMatch?</summary><p>Sí. Cabina importa partidos de Nacsport (.nacmac o XML) y de LongoMatch (.lgm), y exporta en XML de Sportscode, que importan Nacsport y otros programas.</p></details>
-      <details><summary>¿Tiene app para celular o se comparte por link?</summary><p>Todavía no. Hoy Cabina es para Mac y Windows y exporta en MP4, PDF, Excel, CSV y XML.</p></details>
+      <details><summary>¿Tiene app para celular o se comparte por link?</summary><p>Todavía no hay app para celular: Cabina es para Mac y Windows y exporta en MP4, PDF, Excel, CSV y XML. Con la próxima actualización vas a poder ver los clips de una playlist en el celular escaneando un código QR, por la misma red WiFi.</p></details>
     </div>
   </div>
 </section>
