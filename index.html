@@ -114,7 +114,7 @@
   @media(max-width:900px){.grilla{grid-template-columns:1fr 1fr}}
   @media(max-width:600px){.grilla{grid-template-columns:1fr}}
 
-  /* Próximamente */
+  /* Lo nuevo (tarjetas con foto) */
   .prox{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
   .prox-card{background:var(--noche-2);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
   .prox-card .foto{aspect-ratio:16/9;background:#0E1114;border-bottom:1px solid var(--linea);overflow:hidden;display:grid;place-items:center}
@@ -124,6 +124,12 @@
   .prox-card .txt{padding:24px 26px 26px}
   .prox-card h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .prox-card p{color:var(--gris);font-size:15px}
+  .prox-card .nuevo{display:inline-block;font:600 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--noche);background:var(--amarillo);padding:4px 6px;border-radius:4px}
+  .prox-card .version{font:500 12px/1 Inter,sans-serif;color:var(--gris);margin-left:auto}
+  .prox-card.ancha{grid-column:1/-1;padding:26px 28px}
+  .prox-card.ancha h3{margin-bottom:14px}
+  .prox-card.ancha .lista{grid-template-columns:1fr 1fr;gap:12px 28px;color:var(--gris);font-size:15px}
+  @media(max-width:800px){.prox-card.ancha .lista{grid-template-columns:1fr}}
   .pronto{display:inline-block;font:600 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);border:1px solid rgba(84,183,227,.5);padding:3px 6px;border-radius:4px}
   @media(max-width:800px){.prox{grid-template-columns:1fr}}
 
@@ -140,7 +146,26 @@
   .scout .estado-scout a{color:var(--menta);font-weight:600}
   .scout .captura-scout{border-radius:12px;overflow:hidden;border:1px solid #2E4037;box-shadow:0 30px 70px rgba(0,0,0,.5)}
   .scout .captura-scout img{width:100%;height:auto}
+  .scout .form-scout{grid-column:1/-1;border-top:1px solid #213029;padding-top:28px}
+  .scout .form-scout h3{font:700 20px/1.2 Poppins,sans-serif;color:#E8F0EC;margin-bottom:6px}
+  .scout .form-scout .bajada-nov{color:#85978E;font-size:15px;margin-bottom:18px}
+  .scout .campos-scout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .scout .campo.doble{grid-column:span 2}
+  .scout .campo.todo{grid-column:1/-1}
+  .scout .campo label{color:#85978E}
+  .scout .campo input,.scout .campo select,.scout .campo textarea{width:100%;font:400 15px/1.3 Inter,sans-serif;color:#E8F0EC;background:#0A100D;border:1px solid #2E4037;border-radius:8px;padding:12px}
+  .scout .campo textarea{resize:vertical;min-height:72px}
+  .scout .campo input:focus,.scout .campo select:focus,.scout .campo textarea:focus{outline:none;border-color:var(--menta)}
+  .scout .pie-form{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;flex-wrap:wrap}
+  .scout .acepto{color:#85978E}
+  .scout .acepto input{accent-color:var(--menta)}
+  .scout .btn-scout{background:var(--menta);color:#08130E;border:0;cursor:pointer;padding:13px 22px;font-size:15px}
+  .scout .btn-scout[disabled]{opacity:.6;cursor:wait}
+  .scout .estado-nov{color:#85978E}
+  .scout .listo form{display:none}
+  .scout .listo .estado-nov{color:#E8F0EC;font-size:16px;margin-top:0}
   @media(max-width:900px){.scout{grid-template-columns:1fr;padding:28px;gap:28px}}
+  @media(max-width:760px){.scout .campos-scout{grid-template-columns:1fr}.scout .campo.doble{grid-column:auto}}
 
   /* Datos */
   .datos{background:var(--noche-2)}
@@ -237,7 +262,7 @@
       <li><a href="#en-vivo">En vivo</a></li>
       <li><a href="#dibujo">Dibujo y seguimiento</a></li>
       <li><a href="#analisis">Análisis</a></li>
-      <li><a href="#proximamente">Próximamente</a></li>
+      <li><a href="#lo-nuevo">Lo nuevo</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
     <a class="btn btn-pri" href="#descargar">Descargar</a>
@@ -371,29 +396,50 @@
   </div>
 </section>
 
-<section id="proximamente">
+<section id="lo-nuevo">
   <div class="wrap">
     <div class="titulo-sec">
-      <p class="eyebrow">Próximamente</p>
-      <h2>Lo que se viene en Cabina.</h2>
-      <p>Ya está en prueba y llega con la próxima actualización. Si tenés Cabina instalada, te avisa sola.</p>
+      <p class="eyebrow">Lo nuevo</p>
+      <h2>Lo que llegó en las últimas actualizaciones.</h2>
+      <p>Ya está en la versión que se descarga hoy. Si tenés Cabina instalada, se actualiza desde Ajustes sin tocar tus partidos.</p>
     </div>
     <div class="prox">
       <article class="prox-card">
+        <div class="foto"><img src="img/nuevo-sin-video.jpg" alt="Análisis sin video: el reloj de Cabina marca 1T 23:47 mientras se etiqueta con la botonera" width="1600" height="900" loading="lazy"></div>
+        <div class="txt"><h3>Analizar sin video <span class="nuevo">Nuevo</span></h3><p>Etiquetás mirando el partido con el reloj de Cabina. Cuando tenés el video, marcás el saque de cada tiempo y todo queda cortado en su lugar.</p></div>
+      </article>
+      <article class="prox-card">
+        <div class="foto"><img src="img/nuevo-pantalla.jpg" alt="Ventana «Grabar en vivo» con la señal «Pantalla de la compu» elegida" width="1600" height="900" loading="lazy"></div>
+        <div class="txt"><h3>Grabar la pantalla de la compu <span class="nuevo">Nuevo</span></h3><p>Un partido en YouTube, en una app o en la tele conectada por HDMI se graba y se etiqueta en vivo, como con una capturadora.</p></div>
+      </article>
+      <article class="prox-card">
         <div class="foto"><img src="img/prox-texto-piso.jpg" alt="Texto «Cerrar por dentro» pintado sobre el césped, en perspectiva, con una flecha hacia el pase" width="1600" height="900" loading="lazy"></div>
-        <div class="txt"><h3>Texto pegado al piso <span class="pronto">Pronto</span></h3><p>Escribís sobre el césped y el texto sigue la perspectiva de la cancha, por debajo de los jugadores, como en la tele.</p></div>
+        <div class="txt"><h3>Texto pegado al piso</h3><p>Escribís sobre el césped y el texto sigue la perspectiva de la cancha, por debajo de los jugadores, como en la tele.</p></div>
       </article>
       <article class="prox-card">
         <div class="foto"><img src="img/prox-zonas.jpg" alt="Zona rayada en amarillo que sigue la perspectiva de la cancha entre las líneas del rival" width="1600" height="900" loading="lazy"></div>
-        <div class="txt"><h3>Zonas con perspectiva <span class="pronto">Pronto</span></h3><p>Zonas y círculos que se deforman para seguir las líneas de la cancha, con relleno liso o rayado y borde difuminado, también en los videos exportados.</p></div>
+        <div class="txt"><h3>Zonas con perspectiva</h3><p>Zonas y círculos que se deforman para seguir las líneas de la cancha, con relleno liso o rayado y borde difuminado, también en los videos exportados.</p></div>
       </article>
       <article class="prox-card">
         <div class="foto panel"><img src="img/prox-celular.jpg" alt="Ventana de Cabina con el código QR para ver la playlist «Entretiempo» en el celular" width="1280" height="712" loading="lazy"></div>
-        <div class="txt"><h3>Clips en el celular <span class="pronto">Pronto</span></h3><p>Escaneás un código QR y el cuerpo técnico ve los clips de una playlist en el celular, por la red WiFi del vestuario. Sin subir nada a internet y con una clave que se apaga sola.</p></div>
+        <div class="txt"><h3>Clips en el celular</h3><p>Escaneás un código QR y el cuerpo técnico ve los clips de una playlist en el celular, por la red WiFi del vestuario. Sin subir nada a internet y con una clave que se apaga sola.</p></div>
       </article>
       <article class="prox-card">
         <div class="foto panel"><img src="img/prox-galeria.jpg" alt="Galería de paneles con el kit de pretemporada de fútbol, futsal, hockey, rugby y básquet" width="1400" height="1149" loading="lazy"></div>
-        <div class="txt"><h3>Galería de paneles <span class="pronto">Pronto</span></h3><p>Un kit de pretemporada listo para usar en fútbol, futsal, hockey, rugby y básquet, paneles compartidos por otros analistas y la opción de sumar uno desde un link.</p></div>
+        <div class="txt"><h3>Galería de paneles</h3><p>Un kit de pretemporada listo para usar en fútbol, futsal, hockey, rugby y básquet, paneles compartidos por otros analistas y la opción de sumar uno desde un link.</p></div>
+      </article>
+      <article class="prox-card ancha">
+        <h3>Y además <span class="nuevo">Nuevo</span></h3>
+        <ul class="lista">
+          <li><b>Cancha calibrada:</b> aros y zonas en perspectiva, metros entre jugadores y línea de offside de banda a banda.</li>
+          <li><b>Aros de TV</b> con el número y el apellido: los arrastrás desde la formación hasta los pies del jugador.</li>
+          <li><b>Jugadores detectados:</b> al abrir el Modo Dibujo, Cabina marca a cada jugador con su equipo.</li>
+          <li><b>Pegado al césped:</b> zonas, flechas y aros acompañan el movimiento de la cámara, también en el MP4.</li>
+          <li><b>Detallado (Shift+C):</b> completás las subcategorías evento por evento, con su clip.</li>
+          <li><b>Partidos en pestañas</b> y pantalla armada con bloques que acomodás a tu gusto.</li>
+          <li><b>Ficha del jugador</b> con sus acciones, puntaje del 1 al 5, evolución y la sección «Qué hace».</li>
+          <li><b>Formación del rival</b> al etiquetar «Rival», con cambios propios en cada partido.</li>
+        </ul>
       </article>
     </div>
 
@@ -408,9 +454,48 @@
           <li>Cada acción con resultado, valoración y comentario.</li>
           <li>Ficha del jugador con todos sus partidos y clips, e informe en PDF con foto.</li>
         </ul>
-        <p class="estado-scout">En prueba cerrada con scouts. <a href="#novedades">Anotate en las novedades</a> para enterarte cuando salga.</p>
+        <p class="estado-scout">En beta cerrada con scouts. <a href="#beta-scout">Anotate abajo</a> y te escribimos cuando haya lugar.</p>
       </div>
       <div class="captura-scout"><img src="img/scout-partido.jpg" alt="Cabina Scout siguiendo a un volante central: video, botonera por puesto, lista de acciones y valoración" width="1600" height="1000" loading="lazy"></div>
+      <div class="form-scout" id="beta-scout">
+        <h3>Anotate a la beta cerrada</h3>
+        <p class="bajada-nov">Los cupos son limitados: te escribimos a tu mail cuando haya lugar para vos. No es el newsletter: solo te escribimos por la beta.</p>
+        <form novalidate>
+          <div class="campos-scout">
+            <div class="campo"><label for="sc-nombre">Nombre y apellido</label><input id="sc-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80"></div>
+            <div class="campo"><label for="sc-mail">Mail</label><input id="sc-mail" name="mail" type="email" autocomplete="email" required placeholder="tu@mail.com" maxlength="120"></div>
+            <div class="campo"><label for="sc-rol">Tu rol</label>
+              <select id="sc-rol" name="rol" required>
+                <option value="">Elegí</option>
+                <option>Scout</option>
+                <option>Analista</option>
+                <option>Agente o representante</option>
+                <option>Coordinador/a de captación</option>
+                <option>Entrenador/a</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="campo"><label for="sc-club">Club, agencia o institución</label><input id="sc-club" name="club" type="text" autocomplete="organization" placeholder="Opcional" maxlength="80"></div>
+            <div class="campo"><label for="sc-lugar">Ciudad y país</label><input id="sc-lugar" name="lugar" type="text" placeholder="Por ejemplo: Rosario, Argentina" maxlength="80"></div>
+            <div class="campo"><label for="sc-deporte">Deporte</label>
+              <select id="sc-deporte" name="deporte">
+                <option value="futbol">Fútbol</option>
+                <option value="futsal">Futsal</option>
+                <option value="hockey">Hockey</option>
+                <option value="rugby">Rugby</option>
+                <option value="basquet">Básquet</option>
+              </select>
+            </div>
+            <div class="campo todo"><label for="sc-hoy">¿Cómo seguís jugadores hoy?</label><textarea id="sc-hoy" name="hoy" rows="3" maxlength="500" placeholder="Opcional: planillas, videos, otra app…"></textarea></div>
+          </div>
+          <div class="trampa" aria-hidden="true"><label>No completar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+          <div class="pie-form">
+            <label class="acepto"><input type="checkbox" name="acepto" required> <span>Acepto que me escriban por la beta de Cabina Scout. Mis datos no se comparten con nadie.</span></label>
+            <button class="btn btn-scout" type="submit">Anotarme</button>
+          </div>
+        </form>
+        <p class="estado-nov" role="status" aria-live="polite"></p>
+      </div>
     </aside>
   </div>
 </section>
@@ -647,6 +732,47 @@
         avisar('¡Listo! Revisá tu correo para confirmar la suscripción.');
         if (window.goatcounter && window.goatcounter.count)
           window.goatcounter.count({path: 'newsletter-alta', title: 'Alta newsletter', event: true});
+      })
+      .catch(function(){
+        boton.disabled = false;
+        avisar('No se pudo enviar. Probá de nuevo en un rato.', true);
+      });
+  });
+})();
+
+/* Beta cerrada de Cabina Scout: va al servidor del conteo (Cloudflare), a la misma tabla que el
+   formulario de la app. Se ve en /resumen con la clave. Va como text/plain para que el navegador
+   no haga la consulta previa (el servidor responde con CORS para esta página). */
+(function(){
+  var ENVIO = 'https://cabina-conteo.servidor-conteo.workers.dev/v1/beta-scout';
+  var caja = document.getElementById('beta-scout');
+  if (!caja) return;
+  var form = caja.querySelector('form');
+  var estado = caja.querySelector('.estado-nov');
+  var boton = form.querySelector('button');
+  var f = form.elements;
+  function avisar(texto, error){ estado.textContent = texto; estado.classList.toggle('error', !!error); }
+  var LISTO = '¡Listo! Te anotaste a la beta cerrada de Cabina Scout. Te vamos a escribir a tu mail.';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.nombre.value.trim()) { avisar('Poné tu nombre.', true); f.nombre.focus(); return; }
+    if (!f.mail.value.trim() || !f.mail.checkValidity()) { avisar('Revisá el mail.', true); f.mail.focus(); return; }
+    if (!f.rol.value) { avisar('Elegí tu rol.', true); f.rol.focus(); return; }
+    if (!f.acepto.checked) { avisar('Marcá la casilla para que te podamos escribir por la beta.', true); f.acepto.focus(); return; }
+    if (f.sitio_web.value) { caja.classList.add('listo'); avisar(LISTO); return; }  /* trampa para bots */
+
+    var datos = {nombre: f.nombre.value, mail: f.mail.value, rol: f.rol.value, club: f.club.value,
+      lugar: f.lugar.value, deporte: f.deporte.value, hoy: f.hoy.value, version: 'web'};
+    boton.disabled = true;
+    avisar('Enviando…');
+    fetch(ENVIO, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(datos)})
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw j; }); })
+      .then(function(){
+        caja.classList.add('listo');
+        avisar(LISTO);
+        if (window.goatcounter && window.goatcounter.count)
+          window.goatcounter.count({path: 'beta-scout-alta', title: 'Alta beta Cabina Scout', event: true});
       })
       .catch(function(){
         boton.disabled = false;
