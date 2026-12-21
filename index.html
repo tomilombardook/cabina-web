@@ -189,6 +189,13 @@
   .tag.gris{background:var(--noche-3);color:var(--gris)}
   @media(max-width:980px){.sistemas{grid-template-columns:repeat(2,1fr);max-width:640px}}
   @media(max-width:560px){.sistemas{grid-template-columns:1fr}}
+  .requisitos{max-width:1080px;margin:28px auto 0;text-align:left;border:1px solid var(--linea);border-radius:var(--radio);padding:26px 28px;background:var(--noche-2)}
+  .requisitos h3{font-size:17px;margin-bottom:16px}
+  .requisitos dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px}
+  .requisitos dt{font:600 14px/1.3 Poppins,sans-serif;color:var(--blanco);margin-bottom:4px}
+  .requisitos dd{margin:0;color:var(--gris);font-size:14px;line-height:1.5}
+  @media(max-width:860px){.requisitos dl{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.requisitos dl{grid-template-columns:1fr}.requisitos{padding:22px}}
 
   /* Novedades (newsletter) */
   .novedades{max-width:900px;margin:40px auto 0;text-align:left;border:1px solid var(--linea);border-radius:var(--radio);padding:28px;background:var(--noche-2);transition:border-color .3s}
@@ -552,11 +559,23 @@
         <h3>Mac con Intel <span class="tag">Nuevo</span></h3><p>Procesador Intel. macOS 12 Monterey o más nuevo.</p><span class="bajar">Descargar .dmg →</span>
       </a>
       <a class="sistema" data-descarga="win" href="https://github.com/tomilombardook/cabina-descargas/releases/latest">
-        <h3>Windows</h3><p>Windows 10 y 11.</p><span class="bajar">Descargar instalador →</span>
+        <h3>Windows</h3><p>Windows 10 y 11, de 64 bits.</p><span class="bajar">Descargar instalador →</span>
       </a>
       <a class="sistema" data-descarga="win7" href="https://github.com/tomilombardook/cabina-descargas/releases/latest">
-        <h3>Windows 7 <span class="tag">En prueba</span></h3><p>Instalador aparte. Necesita Google Chrome 109.</p><span class="bajar">Descargar instalador →</span>
+        <h3>Windows 7 <span class="tag">En prueba</span></h3><p>Instalador aparte. Windows 7 SP1 de 64 bits con Google Chrome 109.</p><span class="bajar">Descargar instalador →</span>
       </a>
+    </div>
+
+    <div class="requisitos" id="requisitos">
+      <h3>Qué necesita tu computadora</h3>
+      <dl>
+        <div><dt>Sistema</dt><dd>macOS 12 Monterey o más nuevo (chip Apple o Intel), o Windows 10 u 11 de 64 bits. Windows 7 SP1 de 64 bits, en prueba.</dd></div>
+        <div><dt>Memoria</dt><dd>8 GB de RAM recomendados.</dd></div>
+        <div><dt>Espacio</dt><dd>Unos 3 GB para instalar, más el de tus videos: un partido convertido ocupa entre 4 y 8 GB. Se puede guardar en un disco externo.</dd></div>
+        <div><dt>Para analizar después del partido</dt><dd>El video del partido en la compu, de cualquier cámara o descargado de un enlace.</dd></div>
+        <div><dt>Para analizar en vivo</dt><dd>Una cámara conectada por capturadora HDMI a USB (las mismas que ve OBS). En Windows, para grabar en 1080 conviene un procesador i5 o Ryzen 5 de los últimos años.</dd></div>
+        <div><dt>Internet</dt><dd>Solo para instalar, actualizar o bajar un video de un enlace. Para analizar, no hace falta.</dd></div>
+      </dl>
     </div>
 
     <div class="novedades" id="novedades" hidden>
