@@ -73,6 +73,84 @@
   .nota{margin-top:16px;font-size:14px;color:var(--gris)}
   .hero .captura{margin-top:56px}
 
+  /* ===== Portada animada: el partido entra en Cabina y la misma jugada pasa por cada etapa ===== */
+  .jugada{padding:0;border:0;position:relative;margin-top:-69px;text-align:center}
+  .jugada .pegado{position:relative;overflow:hidden;padding:150px 24px 72px}
+  .intro{position:relative;z-index:6;max-width:940px;margin:0 auto}
+  .intro h1{font-size:clamp(38px,6vw,76px);font-weight:700;margin:0 auto 22px;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+  .intro .bajada{font-size:clamp(17px,2vw,20px);color:#D5DAE0;max-width:660px;margin:0 auto 34px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+  .intro .nota{color:#D5DAE0}
+  .intro .btn-sec{background:rgba(18,21,25,.45);border-color:rgba(236,238,241,.4)}
+  .pasos{list-style:none;max-width:920px;margin:56px auto 28px;display:grid;gap:26px}
+  .pasos h2{font-size:clamp(25px,3.3vw,42px);margin-bottom:8px}
+  .pasos p:not(.eyebrow){color:var(--gris);max-width:700px;margin:0 auto}
+  .pasos .eyebrow{margin-bottom:10px}
+  .escena{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0c0f12;box-shadow:0 0 0 1px rgba(236,238,241,.12),0 40px 110px rgba(0,0,0,.6)}
+  .escena>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .escena img,.escena video{object-fit:cover}
+  .escena .velo{background:linear-gradient(180deg,rgba(12,15,18,.62),rgba(12,15,18,.5) 45%,rgba(12,15,18,.86));opacity:0}
+  .escena .fondo,.escena .vivo,.escena .mapa,.escena .informe,.escena .videoteca,.escena .croquis,.escena .plantel,.escena .larga,.escena .mosaico,.escena .cuenta{opacity:0}
+  .escena .larga{height:auto;bottom:auto;object-fit:fill;transform-origin:0 0;will-change:transform}
+  .escena .plantel{transform-origin:30% 40%}
+  .escena .mosaico{display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr)}
+  .mosaico i{margin:2.5px;border-radius:5px;background:url(img/mosaico.webp) 0 0/500% 500%;border-bottom:3px solid var(--c);opacity:0}
+  .escena .cuenta{inset:auto;left:50%;bottom:7%;width:max-content;height:auto;transform:translateX(-50%);background:rgba(18,21,25,.93);border:1px solid rgba(236,238,241,.14);border-radius:14px;padding:18px 28px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .cuenta b{display:block;font:700 clamp(28px,4.4vw,54px)/1 Poppins,sans-serif;font-variant-numeric:tabular-nums}
+  .cuenta span{font-size:clamp(12px,1.3vw,15px);color:var(--gris)}
+  .escena .etiqueta{inset:auto;left:2%;bottom:3.4%;width:auto;height:auto;display:flex;align-items:center;gap:9px;background:rgba(18,21,25,.86);border-radius:8px;padding:9px 13px;font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;opacity:0}
+  .escena .etiqueta i{width:9px;height:9px;border-radius:50%;background:#4FA552}
+  .linea{max-width:1100px;margin:18px auto 0;text-align:left;position:relative}
+  .etapas{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:10px}
+  .etapas button{font:600 14px/1 Poppins,sans-serif;color:var(--gris);background:none;border:0;border-top:2px solid rgba(236,238,241,.14);padding:12px 2px 6px;text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
+  .etapas button:hover{color:var(--blanco)}
+  .etapas button[aria-current=true]{color:var(--blanco);border-color:var(--celeste)}
+  .pistas{position:relative;border-radius:10px;overflow:hidden;background:var(--noche-2);border:1px solid var(--linea)}
+  .pista{display:flex;height:22px;border-top:1px solid var(--linea)}
+  .pista:first-child{border-top:0}
+  .pista>span{flex:0 0 128px;font:600 10px/21px Inter,sans-serif;letter-spacing:.05em;color:var(--gris);padding-left:12px;border-left:3px solid var(--c);background:#15191e;white-space:nowrap;overflow:hidden}
+  .pista>div{position:relative;flex:1}
+  .pista b{position:absolute;top:5px;height:11px;border-radius:3px;background:var(--c);opacity:.16;transform:scaleY(.6);transition:opacity .25s,transform .25s}
+  .pista b.si{opacity:1;transform:none}
+  .cabezal{position:absolute;top:0;bottom:0;left:128px;right:0;pointer-events:none}
+  .cabezal i{position:absolute;top:0;bottom:0;width:2px;background:#E1252F;left:0}
+  .trazo{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  html.anim .jugada{height:1120vh}
+  html.anim .jugada .pegado{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  html.anim .intro{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-46%);will-change:opacity,transform}
+  html.anim .pasos{position:relative;width:100%;height:142px;margin:66px auto 12px;display:block}
+  html.anim .pasos li{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+  html.anim .pasos p:not(.eyebrow){font-size:16px;line-height:1.5}
+  html.anim .escena,html.anim .linea{width:min(1100px,calc(100vw - 48px),calc((100svh - 400px)*16/9))}
+  html.anim .escena{will-change:transform;flex:none}
+  html.anim .linea{opacity:0;margin-top:14px}
+  html.anim .escena .velo{opacity:1}
+  html.anim .escena .fondo{opacity:1}
+  html:not(.anim) .pegado{display:flex;flex-direction:column}
+  html:not(.anim) .escena{order:1;width:100%;margin-top:48px}
+  html:not(.anim) .pasos{order:2;margin-bottom:0}
+  html:not(.anim) .linea{display:none}
+  .seguir{display:none}
+  html.anim .seguir{display:block;position:absolute;z-index:6;bottom:26px;left:50%;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(236,238,241,.5);border-radius:14px}
+  .seguir::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blanco);animation:baja 1.7s infinite}
+  @keyframes baja{0%{transform:none;opacity:1}70%,100%{transform:translateY(13px);opacity:0}}
+  html.anim .jugada~section .titulo-sec,html.anim .jugada~section .captura,html.anim .jugada~section .texto,html.anim .prueba,html.anim .item,html.anim .prox-card{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.anim .espera{opacity:0!important;transform:translateY(34px)!important}
+  .credito{color:#7d8792;font-size:12.5px;line-height:1.5;width:100%}
+  .credito a{text-decoration:underline;text-underline-offset:2px}
+  .completa{margin-top:56px}
+  .dupla{display:grid;gap:96px}
+  .bloque p.eyebrow{color:var(--celeste);margin-bottom:14px}
+  @media(max-width:700px){.dupla{gap:72px}}
+  @media(max-width:700px){
+    .pista>span{flex-basis:92px;font-size:8.5px;padding-left:8px;letter-spacing:0}.cabezal{left:92px}
+    .etapas{gap:5px}.etapas button{font-size:10.5px;letter-spacing:-.02em}
+    html.anim .pasos{height:176px;margin-top:30px}html.anim .pasos li{padding:0 20px}
+    html.anim .escena,html.anim .linea{width:calc(100vw - 32px)}
+    .escena .etiqueta{font-size:9px;padding:6px 8px;gap:6px}.escena .etiqueta i{width:7px;height:7px}
+  }
+  @media(max-height:640px) and (min-width:701px){html.anim .pasos{height:104px;margin:72px auto 4px}html.anim .pasos h2{font-size:25px}html.anim .pasos p:not(.eyebrow){font-size:14px}html.anim .escena,html.anim .linea{width:min(1100px,calc(100vw - 48px),calc((100svh - 335px)*16/9))}.pista{height:17px}.pista>span{line-height:16px}.pista b{top:3px}}
+
   /* Capturas (si falta el archivo, queda el espacio marcado) */
   .captura{position:relative;border-radius:var(--radio);overflow:hidden;background:var(--noche-2);border:1px solid var(--linea);box-shadow:0 30px 80px rgba(0,0,0,.45);aspect-ratio:16/10}
   .captura img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
@@ -263,10 +341,12 @@
        Mientras quede "#", ese link no se muestra.
      CAPTURAS: poné los archivos en la carpeta img/ con estos nombres
      (si falta alguno, la página muestra el espacio marcado; no publiques así):
-       img/hero.jpg        Cabina en vivo: directo + revisión + botonera
+       img/hero.jpg        Cabina con un partido: video, botonera y línea de tiempo
+       img/jugada*.webp y .mp4, img/partido.*   la portada animada
        img/en-vivo.jpg     playlist armada en el entretiempo
        img/dibujo.jpg      aros y zonas debajo de los jugadores + seguimiento
-       img/analisis.jpg    mapa de recuperaciones, matriz o informe PDF
+       img/analisis.jpg    mapa de calor del plantel
+       img/ficha.jpg, img/croquis.jpg    planteles
        img/og.jpg          1200 × 630, la imagen que aparece al compartir el link
      Capturas en 16:10, 1600 × 1000, en JPG (salen de Fuentes PDF y tutorial 1.3/pdf/img13).
      ========================================================= -->
@@ -277,6 +357,7 @@
   <div class="wrap">
     <a href="#" class="marca"><img src="img/logo.png" alt="" width="34" height="34">Cabina<span class="punto"></span></a>
     <ul>
+      <li><a href="#planteles">Planteles</a></li>
       <li><a href="#en-vivo">En vivo</a></li>
       <li><a href="#dibujo">Dibujo y seguimiento</a></li>
       <li><a href="#analisis">Análisis</a></li>
@@ -288,21 +369,125 @@
 </nav>
 
 <main id="contenido">
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Para Mac y Windows · Versión <span data-version>1.9</span></p>
-    <h1>Cabina. Videoanálisis profesional. <span class="celeste">Gratis.</span></h1>
-    <p class="bajada">Etiquetás durante el partido y en el entretiempo el cuerpo técnico ya tiene los clips. Dibujos con calidad de transmisión, seguimiento de jugadores, mapas e informes PDF, todo en tu computadora.</p>
-    <div class="ctas">
-      <a class="btn btn-pri" data-descarga="auto" href="#descargar">Descargar gratis</a>
-      <a class="btn btn-sec" href="#en-vivo">Ver cómo funciona</a>
+<header class="jugada" id="jugada">
+  <div class="pegado">
+    <div class="intro">
+      <p class="eyebrow">Para Mac y Windows</p>
+      <h1>Cabina. Videoanálisis profesional. <span class="celeste">Gratis.</span></h1>
+      <p class="bajada">Etiquetás durante el partido y en el entretiempo el cuerpo técnico ya tiene los clips. Fecha a fecha armás tu propia base de jugadores, con dibujos, mapas, croquis e informes. Todo en tu computadora.</p>
+      <div class="ctas">
+        <a class="btn btn-pri" data-descarga="auto" href="#descargar">Descargar gratis</a>
+        <a class="btn btn-sec" href="#planteles" data-etapa="0">Ver cómo funciona</a>
+      </div>
+      <p class="nota" data-nota>Gratis · Sin cuenta · Funciona sin internet</p>
     </div>
-    <p class="nota" data-nota>Gratis · Sin cuenta · Funciona sin internet</p>
-    <div class="captura" data-falta="Captura principal: Cabina en vivo (img/hero.jpg)">
-      <img src="img/hero.jpg" alt="Cabina analizando un partido: video, botonera de etiquetado, línea de tiempo y formación" width="1600" height="1000" fetchpriority="high" onerror="this.parentNode.classList.add('vacia')">
+    <ol class="pasos">
+      <li><p class="eyebrow">En vivo</p><h2>Etiquetás mientras se juega.</h2><p>Un botón o una tecla, y cada acción queda cortada en su lugar de la línea de tiempo.</p></li>
+      <li><p class="eyebrow">Dibujo</p><h2>Frenás la jugada y la explicás.</h2><p>Aros, líneas y flechas pasan por debajo de los jugadores, como en la tele.</p></li>
+      <li><p class="eyebrow">Videoteca</p><h2>Cada partido suma a tu propia base.</h2><p>Las jugadas de toda la temporada, con su video y por jugador. Se arma sola mientras analizás.</p></li>
+      <li><p class="eyebrow">Mapas</p><h2>Ves dónde pasa cada cosa.</h2><p>Lo que etiquetaste se convierte solo en mapas por zona, por carril y por jugador.</p></li>
+      <li><p class="eyebrow">Jugador</p><h2>Cada jugador tiene su ficha.</h2><p>Sus números, todos sus clips con puntaje y su evolución partido a partido.</p></li>
+      <li><p class="eyebrow">Plantel</p><h2>Pensás el equipo que viene.</h2><p>Croquis con varios jugadores por puesto: los tuyos, los de otro plantel y los que querés traer.</p></li>
+      <li><p class="eyebrow">Informe</p><h2>Llegás a la charla con todo listo.</h2><p>El informe del partido se arma con tus etiquetas y se exporta en PDF.</p></li>
+    </ol>
+    <div class="escena" role="img" aria-label="Una jugada de ataque en Cabina: el video, los dibujos por debajo de los jugadores, la videoteca del plantel, el mapa de calor, la ficha de un jugador, el croquis y el informe del partido">
+      <img class="quieta" src="img/jugada.webp" alt="" width="1920" height="1080">
+      <video class="vivo" src="img/jugada.mp4" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <svg class="dibujos" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g class="trazo" stroke-width="17" stroke="#101317">
+          <path pathLength="1" d="M94 792 778 345"/><path pathLength="1" d="M778 345 1275 295"/><path pathLength="1" d="M1275 295 94 792"/>
+        </g>
+        <g class="trazo" stroke-width="9" stroke="#F7C600">
+          <path pathLength="1" d="M94 792 778 345"/><path pathLength="1" d="M778 345 1275 295"/><path pathLength="1" d="M1275 295 94 792"/>
+        </g>
+        <g class="trazo aros" stroke="#F7C600" stroke-width="8" fill="#F7C600" fill-opacity=".22">
+          <ellipse cx="94" cy="792" rx="44" ry="17"/><ellipse cx="778" cy="345" rx="42" ry="16"/><ellipse cx="1275" cy="295" rx="42" ry="16"/>
+        </g>
+        <g class="trazo flecha">
+          <path pathLength="1" stroke="#101317" stroke-width="21" d="M1150 268C960 170 700 88 380 66"/>
+          <path pathLength="1" stroke="#54B7E3" stroke-width="12" d="M1150 268C960 170 700 88 380 66"/>
+          <path class="punta" fill="#54B7E3" stroke="#101317" stroke-width="5" d="M318 62 392 36 384 98Z"/>
+        </g>
+      </svg>
+      <img class="jugadores" src="img/jugada-jugadores.webp" alt="" width="1920" height="1080">
+      <span class="etiqueta" aria-hidden="true"><i></i><span>ATAQUE POSICIONAL</span></span>
+      <div class="mosaico" aria-hidden="true"></div>
+      <div class="cuenta" aria-hidden="true"><b>0</b><span>jugadas de <em style="font-style:normal">1 partido</em></span></div>
+      <img class="videoteca" src="img/jugada-videoteca.webp" alt="" width="1800" height="1013">
+      <img class="mapa" src="img/jugada-mapa.webp" alt="" width="1800" height="1013">
+      <img class="plantel" src="img/jugada-plantel.webp" alt="" width="1800" height="1013">
+      <img class="larga" src="img/jugada-ficha.webp" alt="" width="2480" height="3404">
+      <img class="croquis" src="img/jugada-croquis.webp" alt="" width="1800" height="1013">
+      <img class="informe" src="img/jugada-informe.webp" alt="" width="1800" height="1013">
+      <video class="fondo" poster="img/partido.webp" src="img/partido.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+      <div class="velo"></div>
     </div>
+    <div class="linea">
+      <div class="etapas" role="group" aria-label="Etapas del análisis">
+        <button type="button" data-etapa="0">En vivo</button><button type="button" data-etapa="1">Dibujo</button><button type="button" data-etapa="2">Base</button><button type="button" data-etapa="3">Mapas</button><button type="button" data-etapa="4">Jugador</button><button type="button" data-etapa="5">Plantel</button><button type="button" data-etapa="6">Informe</button>
+      </div>
+      <div class="pistas" aria-hidden="true">
+        <div class="pista" style="--c:#3E8FD0"><span>SALIDA DE TRES</span><div data-clips="2,5 17,4 33,6 61,4 82,5"></div></div>
+        <div class="pista" style="--c:#F7C600"><span>RECUPERACIÓN</span><div data-clips="7,3 12,3 28,3 45,4 54,3 73,4 90,3"></div></div>
+        <div class="pista" style="--c:#4FA552"><span>ATAQUE</span><div data-clips="10,6 21,9 40,5 57,8 77,6 93,5"></div></div>
+        <div class="pista" style="--c:#E1252F"><span>FINALIZACIÓN</span><div data-clips="16,2 31,2 49,3 66,3 85,3"></div></div>
+        <div class="cabezal"><i></i></div>
+      </div>
+    </div>
+    <span class="seguir" aria-hidden="true"></span>
   </div>
 </header>
+
+<section id="planteles">
+  <div class="wrap dupla">
+    <div class="bloque inv">
+      <div class="texto">
+        <p class="eyebrow">Tu propia base de jugadores</p>
+        <h2>Lo que analizás hoy te sirve toda la temporada.</h2>
+        <p>Cada partido que etiquetás queda guardado en la ficha de cada jugador, con el video de cada acción. En unas fechas tenés la base de tu club, hecha con tus criterios.</p>
+        <ul class="lista">
+          <li><b>Videoteca del plantel:</b> filtrás por partido, jugador, categoría y descriptor, y ves todos los clips seguidos.</li>
+          <li><b>Ficha de cada jugador:</b> foto, datos, minutos, goles, acciones positivas y a mejorar, y dónde ocurrió cada una.</li>
+          <li><b>Compilado en un clic:</b> todas sus jugadas en un MP4, o su informe en PDF.</li>
+        </ul>
+      </div>
+      <div class="captura" data-falta="Ficha del jugador (img/ficha.jpg)">
+        <img src="img/ficha.jpg" alt="Ficha de un extremo derecho en Cabina: sus números de la temporada, su foto, 52 clips de sus acciones con puntaje, el video y el mapa de dónde ocurrieron" width="1800" height="1125" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
+      </div>
+    </div>
+    <div class="bloque">
+      <div class="texto">
+        <p class="eyebrow">Ficha individual</p>
+        <h2>La devolución de cada jugador, lista para compartir.</h2>
+        <p>La ficha se arma sola con lo que etiquetaste. Le sumás tus notas y la exportás en PDF.</p>
+        <ul class="lista">
+          <li><b>Sus números:</b> minutos, goles, acciones cada 90 minutos y puntaje promedio.</li>
+          <li><b>Su evolución</b> partido a partido y por categoría.</li>
+          <li><b>Mapa de acciones y zonas de calor.</b></li>
+          <li><b>Fortalezas, aspectos a mejorar y notas</b> del cuerpo técnico.</li>
+        </ul>
+      </div>
+      <div class="captura" data-falta="Ficha en PDF (img/ficha-pdf.jpg)">
+        <img src="img/ficha-pdf.jpg" alt="Las dos páginas del informe individual en PDF: foto y datos del jugador, sus números, la evolución, los mapas, la tabla partido a partido y las notas" width="1800" height="1240" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
+      </div>
+    </div>
+    <div class="bloque inv">
+      <div class="texto">
+        <p class="eyebrow">Planteles y croquis</p>
+        <h2>El plantel de hoy y el de la próxima temporada.</h2>
+        <p>Tenés el plantel, la formación y la evolución de cada jugador en el mismo lugar. Con el croquis ves quién cubre cada puesto y dónde te falta gente.</p>
+        <ul class="lista">
+          <li><b>Varios jugadores por puesto,</b> de tu plantel, de otra división o de otro club.</li>
+          <li><b>Colores con tu propio criterio:</b> prioridad, a seguir, cedido, se va o llega.</li>
+          <li><b>En PDF</b> para la reunión del cuerpo técnico o con la dirigencia.</li>
+        </ul>
+      </div>
+      <div class="captura" data-falta="Croquis del plantel (img/croquis.jpg)">
+        <img src="img/croquis.jpg" alt="Croquis del plantel en Cabina: una cancha con el titular y las alternativas de cada puesto, marcados con colores" width="1800" height="1125" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -326,6 +511,9 @@
         <h3>Tus datos, en tu computadora</h3>
         <p>Gratis, sin cuenta y sin internet. Los videos y las etiquetas no salen de tu compu.</p>
       </div>
+    </div>
+    <div class="captura completa" data-falta="Captura principal: Cabina con un partido (img/hero.jpg)">
+      <img src="img/hero.jpg" alt="Cabina analizando un partido: video con dibujos, botonera de etiquetado, línea de tiempo con los goles y evento elegido" width="2000" height="1250" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
     </div>
   </div>
 </section>
@@ -362,7 +550,7 @@
       </ul>
     </div>
     <div class="captura" data-falta="Aros debajo de los jugadores y seguimiento (img/dibujo.jpg)">
-      <img src="img/dibujo.jpg" alt="Zona y flechas dibujadas por debajo de los jugadores en un clip de ataque" width="1600" height="1000" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
+      <img src="img/dibujo.jpg" alt="Zona rayada, aro y flecha dibujados por debajo de los jugadores en una salida desde el fondo" width="1600" height="1000" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
     </div>
   </div>
 </section>
@@ -381,7 +569,7 @@
       </ul>
     </div>
     <div class="captura" data-falta="Mapa, matriz o informe PDF (img/analisis.jpg)">
-      <img src="img/analisis.jpg" alt="Portada del informe PDF post-partido generado por Cabina" width="1600" height="1000" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
+      <img src="img/analisis.jpg" alt="Mapa de calor de todas las acciones de la temporada en Cabina, con el reparto por tercio, por carril y por jugador" width="1600" height="1000" loading="lazy" onerror="this.parentNode.classList.add('vacia')">
     </div>
   </div>
 </section>
@@ -451,11 +639,11 @@
         <div class="txt"><h3>Grabar la pantalla de la compu</h3><p>Un partido en YouTube, en una app o en la tele conectada por HDMI se graba y se etiqueta en vivo, como con una capturadora.</p></div>
       </article>
       <article class="prox-card">
-        <div class="foto"><img src="img/prox-texto-piso.jpg" alt="Texto «Cerrar por dentro» pintado sobre el césped, en perspectiva, con una flecha hacia el pase" width="1600" height="900" loading="lazy"></div>
+        <div class="foto"><img src="img/prox-texto-piso.jpg" alt="Texto «Atacar el espacio» pintado sobre el césped, en perspectiva, con una flecha hacia el área" width="1600" height="900" loading="lazy"></div>
         <div class="txt"><h3>Texto pegado al piso</h3><p>Escribís sobre el césped y el texto sigue la perspectiva de la cancha, por debajo de los jugadores, como en la tele.</p></div>
       </article>
       <article class="prox-card">
-        <div class="foto"><img src="img/prox-zonas.jpg" alt="Zona rayada en amarillo que sigue la perspectiva de la cancha entre las líneas del rival" width="1600" height="900" loading="lazy"></div>
+        <div class="foto"><img src="img/prox-zonas.jpg" alt="Zona rayada en amarillo que sigue la perspectiva de la cancha, con el receptor marcado y el pase" width="1600" height="900" loading="lazy"></div>
         <div class="txt"><h3>Zonas con perspectiva</h3><p>Zonas y círculos que se deforman para seguir las líneas de la cancha, con relleno liso o rayado y borde difuminado, también en los videos exportados.</p></div>
       </article>
       <article class="prox-card">
@@ -649,8 +837,156 @@
       <a href="#">LinkedIn</a><!-- TODO -->
       <a href="https://github.com/tomilombardook/cabina-descargas/releases">Versiones anteriores</a>
     </div>
+    <p class="credito">Imágenes de partido: «<a href="https://www.youtube.com/watch?v=3HnqvM_vhKc" target="_blank" rel="noopener">Real Madrid 7-1 Celta (La Liga 2015/16, matchday 28)</a>», del canal de Real Madrid, con licencia <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">Creative Commons Atribución</a>. Recortadas, editadas y con dibujos agregados. Los clubes, jugadores y resultados que se ven en Cabina son inventados, y los retratos se hicieron con inteligencia artificial. Real Madrid, Celta y LaLiga no tienen relación con Cabina ni la patrocinan.</p>
   </div>
 </footer>
+
+<script>
+/* Portada animada: el scroll mueve la línea de tiempo de Cabina y la misma jugada pasa por cada etapa.
+   Con «reducir movimiento» o sin JavaScript queda la versión quieta: la jugada dibujada y los cuatro textos. */
+(function(){
+  var sec = document.getElementById('jugada');
+  sec.querySelectorAll('[data-clips]').forEach(function(p){
+    p.dataset.clips.split(' ').forEach(function(c){
+      var v = c.split(','), b = document.createElement('b');
+      b.style.left = v[0] + '%'; b.style.width = v[1] + '%'; b.dataset.x = v[0]; b.className = 'si'; p.appendChild(b);
+    });
+  });
+  var raiz = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  raiz.classList.add('anim');
+
+  var $ = function(s){ return sec.querySelector(s); };
+  var escena = $('.escena'), intro = $('.intro'), linea = $('.linea'), pasos = sec.querySelectorAll('.pasos li');
+  var vivo = $('.vivo'), fondo = $('.fondo'), velo = $('.velo'), quieta = $('.quieta'), capa = $('.jugadores'), dib = $('.dibujos');
+  var mosaico = $('.mosaico'), cuenta = $('.cuenta'), videoteca = $('.videoteca'), croquis = $('.croquis'), plantel = $('.plantel'), larga = $('.larga');
+  var mapa = $('.mapa'), informe = $('.informe'), etiqueta = $('.etiqueta'), cabezal = $('.cabezal i'), seguir = $('.seguir');
+  var lineas = dib.querySelectorAll('g:nth-child(-n+2) path'), aros = dib.querySelectorAll('ellipse');
+  var flecha = dib.querySelectorAll('.flecha path[pathLength]'), punta = dib.querySelector('.punta');
+  var clips = sec.querySelectorAll('.pista b'), botones = sec.querySelectorAll('.etapas button');
+  lineas.forEach(function(l){ l.style.strokeDasharray = 1; }); flecha.forEach(function(l){ l.style.strokeDasharray = 1; });
+
+  /* la base que se arma: 25 jugadas alrededor de la que se dibujó; los totales son los de la captura */
+  var PARTIDOS = [73,95,94,92,18,80,85,120,18,5], COLORES = ['#3E8FD0','#F7C600','#4FA552','#E1252F','#3FB8B0','#8E5FD6'], fichas = [];
+  for (var q = 0; q < 25; q++) {
+    var o = document.createElement('i'), cx = q % 5, cy = Math.floor(q / 5);
+    o.style.backgroundPosition = cx * 25 + '% ' + cy * 25 + '%'; o.style.setProperty('--c', COLORES[(q * 7 + cy) % 6]);
+    mosaico.appendChild(o); fichas.push({n: o, r: Math.hypot(cx - 2, cy - 2) / 2.83 + (q * 37 % 10) / 60});
+  }
+
+  /* dónde empieza cada etapa (0 a 1 de todo el recorrido) */
+  var E = [.095, .205, .32, .48, .575, .835, .92], FIN = 2.8, N = E.length;
+  var lim = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var tramo = function(p, a, b){ return lim((p - a) / (b - a)); };
+  var suave = function(x){ return x * x * (3 - 2 * x); };
+  var total = 1, tapa = {s: 1, y: 0}, p = 0, meta = 0, corriendo = false, etapa = -2;
+
+  function medir(){
+    total = Math.max(1, sec.offsetHeight - innerHeight);
+    escena.style.transform = 'none';
+    var r = escena.getBoundingClientRect(), base = $('.pegado').getBoundingClientRect();
+    tapa.s = Math.max(innerWidth / r.width, base.height / r.height) * 1.03;
+    tapa.y = base.top + base.height / 2 - (r.top + r.height / 2);
+    leer(); p = meta; pintar();
+  }
+  function leer(){ meta = lim(-sec.getBoundingClientRect().top / total); }
+
+  function pintar(){
+    var k = suave(tramo(p, 0, E[0] - .01));                         /* pantalla completa → ventana de Cabina */
+    escena.style.transform = k === 1 ? 'none' : 'translate3d(0,' + tapa.y * (1 - k) + 'px,0) scale(' + (tapa.s + (1 - tapa.s) * k) + ')';
+    escena.style.borderRadius = 12 * k + 'px';
+    var a = 1 - tramo(p, .01, .05);
+    intro.style.opacity = a; intro.style.transform = 'translateY(calc(-46% - ' + (1 - a) * 60 + 'px))';
+    intro.style.visibility = a ? 'visible' : 'hidden'; seguir.style.opacity = a;
+    velo.style.opacity = 1 - tramo(p, .02, .09);
+    fondo.style.opacity = 1 - tramo(p, .06, .10);
+    linea.style.opacity = tramo(p, .07, .11); linea.style.visibility = p > .07 ? 'visible' : 'hidden';
+
+    /* en vivo: el scroll adelanta el video */
+    var v = tramo(p, E[0], E[1] - .035);
+    if (vivo.readyState > 1 && !vivo.seeking && Math.abs(vivo.currentTime - v * FIN) > .02) vivo.currentTime = v * FIN;
+    var en = function(i){ return suave(tramo(p, E[i] - .035, E[i] + .02)); };
+    var b = en(2), m = en(3), u = en(4), g = en(5), n = en(6);
+    vivo.style.opacity = v < 1 ? 1 : 1 - tramo(p, E[1] - .035, E[1] - .02);
+    etiqueta.style.opacity = tramo(v, .3, .36) * (1 - b); capa.style.visibility = v < 1 ? 'hidden' : 'visible';
+
+    /* dibujo: se traza por debajo de los jugadores */
+    var d = tramo(p, E[1] - .01, E[2] - .065);
+    aros.forEach(function(o, i){ o.style.opacity = tramo(d, i * .07, i * .07 + .08); });
+    lineas.forEach(function(l, i){ var t = i % 3, q = suave(tramo(d, .16 + t * .17, .33 + t * .17)); l.style.strokeDashoffset = 1 - q; l.style.opacity = q ? 1 : 0; });
+    var f = suave(tramo(d, .7, .95));
+    flecha.forEach(function(l){ l.style.strokeDashoffset = 1 - f; l.style.opacity = f ? 1 : 0; });
+    punta.style.opacity = tramo(d, .92, .97);
+
+    /* videoteca: la jugada se achica y pasa a ser una más de la base */
+    var chica = 'scale(' + (1 - .8 * b) + ')', w = tramo(p, E[2] + .0, E[2] + .085), lista = suave(tramo(p, E[2] + .095, E[2] + .12));
+    [quieta, dib, capa].forEach(function(e){ e.style.transform = b ? chica : 'none'; e.style.opacity = 1 - tramo(w, .26, .32); });
+    mosaico.style.opacity = b * (1 - lista);
+    fichas.forEach(function(f, i){ var y = i === 12 ? (b === 1 ? 1 : 0) : suave(tramo(w, .14 + f.r * .5, .28 + f.r * .5)); f.n.style.opacity = y; f.n.style.transform = 'scale(' + (.6 + .4 * y) + ')'; });
+    var c = tramo(w, .1, .95) * PARTIDOS.length, suma = 0, ent = Math.min(PARTIDOS.length, Math.ceil(c)) || 1;
+    PARTIDOS.forEach(function(x, i){ suma += x * lim(c - i); });
+    cuenta.firstChild.textContent = Math.round(suma); cuenta.querySelector('em').textContent = ent + (ent > 1 ? ' partidos' : ' partido');
+    cuenta.style.opacity = tramo(w, .16, .26) * (1 - lista);
+    videoteca.style.opacity = lista * (1 - m); videoteca.style.transform = 'scale(' + (1.06 - .06 * lista) + ')';
+
+    /* mapa, croquis e informe */
+    mapa.style.opacity = m * (u < 1 ? 1 : 0);
+    mapa.style.transform = 'perspective(1400px) rotateX(' + 48 * (1 - m) + 'deg) scale(' + (.8 + .2 * m) + ') translateX(' + -30 * u + '%)';
+
+    /* jugador: del plantel a su tarjeta, la cara de cerca, sus números, la ficha entera y sus estadísticas */
+    var y = tramo(p, E[4] + .02, E[5] - .035), entra = suave(tramo(y, .10, .24)), corre = suave(tramo(y, .34, .46)), abre = suave(tramo(y, .55, .67)), baja = suave(tramo(y, .73, .88));
+    plantel.style.opacity = u ? 1 - tramo(entra, .45, .9) : 0;
+    plantel.style.transform = 'translateX(' + 101 * (1 - u) + '%) scale(' + (1 + 2.4 * entra) + ')';
+    larga.style.opacity = g < 1 ? tramo(entra, .4, .85) : 0;
+    larga.style.transform = 'translate3d(' + (-129 * corre * (1 - abre) - 30 * g) + '%,' + ((2 - 8.5 * corre) * (1 - abre) - 58 * baja) + '%,0) scale(' + (2.3 - 1.3 * abre) + ')';
+    croquis.style.opacity = g && n < 1 ? 1 : 0;
+    croquis.style.transform = 'translateX(' + 101 * (1 - g) + '%) translateY(' + -20 * n + '%)';
+    informe.style.opacity = n ? 1 : 0;
+    informe.style.transform = 'translateY(' + 101 * (1 - n) + '%)';
+
+    var x = tramo(p, .09, 1) * 100;
+    cabezal.style.left = 'calc(' + x + '% - ' + x / 50 + 'px)';
+    clips.forEach(function(b){ b.classList.toggle('si', +b.dataset.x <= x); });
+    var e = -1; if (p >= .075) for (e = 0; e < N - 1 && p >= E[e + 1] - .02; e++);
+    pasos.forEach(function(li, i){
+      var ini = i ? E[i] - .02 : .08, fin = i < N - 1 ? E[i + 1] - .02 : 2;
+      var o = tramo(p, ini, ini + .018) * (1 - tramo(p, fin - .018, fin));
+      li.style.opacity = o; li.style.transform = 'translateY(' + (p < (ini + fin) / 2 ? 18 : -18) * (1 - o) + 'px)';
+    });
+    if (e !== etapa) { etapa = e; botones.forEach(function(b, i){ b.setAttribute('aria-current', i === e); });
+      if (e < 0) fondo.play().catch(function(){}); else fondo.pause(); }
+  }
+  function cuadro(){
+    p += (meta - p) * .16;
+    if (Math.abs(meta - p) < .0004) p = meta;
+    pintar();
+    var falta = vivo.readyState > 1 && Math.abs(vivo.currentTime - tramo(p, E[0], E[1] - .035) * FIN) > .02;
+    if (p !== meta || falta) requestAnimationFrame(cuadro); else corriendo = false;
+  }
+  function mover(){ leer(); if (!corriendo) { corriendo = true; requestAnimationFrame(cuadro); } }
+
+  addEventListener('scroll', mover, {passive: true});
+  addEventListener('resize', medir); addEventListener('load', medir);
+  vivo.addEventListener('loadeddata', mover);
+  sec.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-etapa]'); if (!b) return;
+    ev.preventDefault();
+    var i = +b.dataset.etapa;
+    scrollTo({top: sec.offsetTop + total * [.15, .27, .435, .525, .658, .87, .98][i], behavior: 'smooth'});
+  });
+  /* iPhone: el video tiene que arrancar una vez para poder adelantarlo */
+  addEventListener('touchstart', function(){ var q = vivo.play(); if (q) q.then(function(){ vivo.pause(); }).catch(function(){}); }, {once: true, passive: true});
+  medir();
+
+  /* el resto de la página entra al llegar */
+  if ('IntersectionObserver' in window) {
+    var ojo = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.remove('espera'); ojo.unobserve(x.target); } }); }, {rootMargin: '0px 0px -8% 0px'});
+    document.querySelectorAll('main > section .titulo-sec, main > section .captura, main > section .texto, .prueba, .item, .prox-card').forEach(function(e){
+      if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('espera'); ojo.observe(e); }
+    });
+  }
+})();
+</script>
 
 <script>
 /* Botones de descarga: le pregunta a GitHub cuál es la última versión y apunta
