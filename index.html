@@ -63,7 +63,8 @@
   .barra ul{display:flex;gap:30px;list-style:none;font-size:15px;color:var(--gris)}
   .barra ul a:hover{color:var(--blanco)}
   .barra .btn{padding:11px 18px;font-size:14px}
-  @media(max-width:860px){.barra ul{display:none}}
+  @media(max-width:1080px){.barra ul{gap:18px;font-size:14px;white-space:nowrap}}
+  @media(max-width:910px){.barra ul{display:none}}
 
   /* Hero */
   .hero{padding:88px 0 72px;border-top:0;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(84,183,227,.14),transparent 70%)}
@@ -267,6 +268,11 @@
   .tag.gris{background:var(--noche-3);color:var(--gris)}
   @media(max-width:980px){.sistemas{grid-template-columns:repeat(2,1fr);max-width:640px}}
   @media(max-width:560px){.sistemas{grid-template-columns:1fr}}
+  .guias{max-width:1080px;margin:44px auto 0;text-align:left;scroll-margin-top:90px}
+  .guias>h3{font-size:20px;margin-bottom:16px}
+  .guias .sistemas{grid-template-columns:1fr 1fr;max-width:none;margin:0}
+  @media(max-width:980px){.guias{max-width:640px}}
+  @media(max-width:560px){.guias .sistemas{grid-template-columns:1fr}}
   .requisitos{max-width:1080px;margin:28px auto 0;text-align:left;border:1px solid var(--linea);border-radius:var(--radio);padding:26px 28px;background:var(--noche-2)}
   .requisitos h3{font-size:17px;margin-bottom:16px}
   .requisitos dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px}
@@ -362,6 +368,7 @@
       <li><a href="#dibujo">Dibujo y seguimiento</a></li>
       <li><a href="#analisis">Análisis</a></li>
       <li><a href="#lo-nuevo">Lo nuevo</a></li>
+      <li><a href="#manual">Manual</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
     <a class="btn btn-pri" href="#descargar">Descargar</a>
@@ -754,6 +761,18 @@
       </a>
     </div>
 
+    <div class="guias" id="manual">
+      <h3>Aprendé a usar Cabina</h3>
+      <div class="sistemas">
+        <a class="sistema" href="cabina-manual.pdf" download="Cabina - Manual de uso.pdf" data-goatcounter-click="descarga-manual" data-goatcounter-title="Descarga manual">
+          <h3>Manual de uso</h3><p>El análisis completo de un partido, paso a paso: del video a la playlist, el compilado y el informe. 28 páginas.</p><span class="bajar">Descargar PDF (12 MB) →</span>
+        </a>
+        <a class="sistema" href="cabina-presentacion.pdf" download="Cabina - Presentación.pdf" data-goatcounter-click="descarga-presentacion" data-goatcounter-title="Descarga presentación">
+          <h3>Presentación</h3><p>Todo lo que hace Cabina, para mostrársela al cuerpo técnico o al club. 16 páginas.</p><span class="bajar">Descargar PDF (10 MB) →</span>
+        </a>
+      </div>
+    </div>
+
     <div class="requisitos" id="requisitos">
       <h3>Qué necesita tu computadora</h3>
       <dl>
@@ -835,6 +854,7 @@
       <a href="https://www.instagram.com/cabina.videoanalisis/" target="_blank" rel="noopener">Instagram</a>
       <a href="#">YouTube</a><!-- TODO -->
       <a href="#">LinkedIn</a><!-- TODO -->
+      <a href="#manual">Manual y presentación</a>
       <a href="https://github.com/tomilombardook/cabina-descargas/releases">Versiones anteriores</a>
     </div>
     <p class="credito">Imágenes de partido: «<a href="https://www.youtube.com/watch?v=3HnqvM_vhKc" target="_blank" rel="noopener">Real Madrid 7-1 Celta (La Liga 2015/16, matchday 28)</a>», del canal de Real Madrid, con licencia <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">Creative Commons Atribución</a>. Recortadas, editadas y con dibujos agregados. Los clubes, jugadores y resultados que se ven en Cabina son inventados, y los retratos se hicieron con inteligencia artificial. Real Madrid, Celta y LaLiga no tienen relación con Cabina ni la patrocinan.</p>
