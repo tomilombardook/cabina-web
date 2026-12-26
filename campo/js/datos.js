@@ -38,7 +38,7 @@ export function revisarCopia(x) {
       id: id(m.id), equipo: txt(m.equipo) || 'Mi equipo', rival: txt(m.rival) || 'Rival', cat: txt(m.cat), propio: m.propio !== false, fecha: /^\d{4}-\d\d-\d\d$/.test(m.fecha) ? m.fecha : '',
       comp: txt(m.comp), res: txt(m.res, 12), creado: num(m.creado, Date.now()),
       // el video no viene en la copia: la parte estrena nombre, así nunca toca el video de otro partido
-      partes: lista(m.partes).map((p) => ({ id: nuevoId(), nombre: txt(p.nombre), archivo: txt(p.archivo), peso: num(p.peso), dur: num(p.dur), guardado: false })),
+      partes: lista(m.partes).map((p) => ({ id: nuevoId(), nombre: txt(p.nombre), archivo: txt(p.archivo), peso: num(p.peso), dur: num(p.dur), guardado: false, ...(/^[\w-]{11}$/.test(p.yt) ? { yt: p.yt } : {}) })),
       ev: lista(m.ev).map((e) => ({ id: id(e.id), p: Math.max(0, Math.trunc(num(e.p))), t: num(e.t), a: num(e.a), b: num(e.b), c: id(e.c), q: e.q ? 1 : 0, j: numeros(e.j), n: txt(e.n, 1000), s: e.s ? 1 : 0,
         m: /^data:image\/jpeg;base64,[\w+/=]+$/.test(e.m) ? e.m : '', td: num(e.td), pausa: num(e.pausa, 3),
         d: lista(e.d).filter((d) => ['aro', 'foco', 'flecha', 'pase', 'union', 'zona', 'cartel'].includes(d?.h) && lista(d.p).length).map((d) => ({ h: d.h, c: color(d.c), r: num(d.r, .035), s: txt(d.s, 60), p: d.p.map(punto) })) })),
